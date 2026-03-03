@@ -30,6 +30,40 @@ We take privacy seriously.
 *   **Local Storage**: History and settings are stored locally in your browser (`chrome.storage.local`).
 *   **No Tracking**: No analytics, no user accounts, no email signups.
 
+
+## 🚢 Deploy (Main Branch)
+
+Agar aap chahte hain ke site **main branch par jaa kar auto-deploy** ho, ye setup use karein:
+
+1. GitHub repo settings me jaa kar **Pages** ko "GitHub Actions" par set karein.
+2. Is repo me workflow file `.github/workflows/deploy-pages.yml` already add ki gayi hai.
+3. `main` par push hote hi website auto deploy ho jayegi.
+
+### Recommended release flow
+
+```bash
+# 1) apni working branch se changes push karo
+git push origin work
+
+# 2) PR merge karo main me
+# (GitHub UI se)
+
+# 3) deploy status check
+# GitHub -> Actions -> "Deploy static site to GitHub Pages"
+```
+
+Agar custom domain use karni ho to repo root me `CNAME` file add karein.
+
+### PR me preview kaise dekhein
+
+Agar PR me aapko live site par change nazar nahi aa raha, to ye expected ho sakta hai — live GitHub Pages sirf `main` se deploy hoti hai.
+
+PR ke liye:
+- GitHub Actions me `Site CI + GitHub Pages Deploy` run open karein.
+- `site-preview` artifact download karke updated files verify karein.
+- Merge ke baad `main` auto-deploy workflow live site update kar dega.
+
+
 ## 👨‍💻 Developer
 
 Built with ❤️ by **Dr Web Jr.** specifically to bridge the language gap for millions of users.

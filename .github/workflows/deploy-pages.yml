@@ -1,0 +1,74 @@
+name: Site CI + GitHub Pages Deploy
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "site-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate core html files exist and look complete
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files=["index.html","benefits.html","privacy.html","terms.html"]
+          for f in files:
+              t=Path(f).read_text(encoding='utf-8')
+              assert "<title>" in t, f"missing title: {f}"
+              assert "</html>" in t, f"missing html close: {f}"
+          print("HTML sanity checks passed")
+          PY
+
+      - name: Upload PR preview artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: |
+            index.html
+            benefits.html
+            privacy.html
+            terms.html
+            sitemap.xml
+            AuraTranslate-v1.2.zip
+            README.md
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
