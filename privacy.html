@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,34 +10,70 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#070a12; --text:#e8eeff; --muted:#a7b3d4; --card:rgba(255,255,255,.04); --stroke:rgba(255,255,255,.12); --accent:#86a1ff; }
-    *{box-sizing:border-box;margin:0;padding:0} body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
-    .container{width:min(980px,92%);margin:auto} nav{border-bottom:1px solid var(--stroke);background:rgba(7,10,18,.8);position:sticky;top:0;backdrop-filter:blur(8px)}
-    .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.brand{font-weight:800}.brand span{color:var(--accent)}
-    .links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
-    header{padding:64px 0 24px} h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px}.lead{color:var(--muted)}
-    .panel{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:24px;margin:20px 0}
-    h2{font-size:1.25rem;margin-bottom:8px}.panel p,.panel li{color:var(--muted)} ul{padding-left:18px}
+    :root { --bg:#050813; --text:#e8eeff; --muted:#a7b3d4; --card:rgba(255,255,255,.05); --stroke:rgba(255,255,255,.12); --accent:#86a1ff; --alt:#22ddff; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;background:radial-gradient(circle at 85% 10%,rgba(34,221,255,.14),transparent 30%),radial-gradient(circle at 12% 0%,rgba(134,161,255,.2),transparent 30%),var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden}
+    .container{width:min(980px,92%);margin:auto}
+    nav{border-bottom:1px solid var(--stroke);background:rgba(5,8,19,.78);position:sticky;top:0;z-index:90;backdrop-filter:blur(8px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}.brand{font-weight:800}.brand span{color:var(--alt)}
+    .links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem}
+    .links a:hover{color:#fff}.download{padding:7px 12px;border-radius:999px;border:1px solid rgba(34,221,255,.5);background:rgba(34,221,255,.1);color:#baf8ff !important;font-size:.8rem !important}
+    header{padding:64px 0 24px}
+    h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px;background:linear-gradient(120deg,#fff,#d0dcff,#a3f2ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .lead{color:var(--muted)}
+    .panel{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:24px;margin:18px 0;backdrop-filter:blur(10px);transition:.28s transform,.28s border-color}
+    .panel:hover{transform:translateY(-2px);border-color:rgba(34,221,255,.4)}
+    h2{font-size:1.2rem;margin-bottom:8px}.panel p,.panel li{color:var(--muted)} ul{padding-left:18px}
+    .reveal{opacity:0;transform:translateY(16px);transition:.65s ease}.reveal.visible{opacity:1;transform:translateY(0)}
     footer{border-top:1px solid var(--stroke);padding:24px 0 46px;color:#95a5ce;font-size:.92rem;margin-top:20px}
+    @media (max-width:720px){.nav{flex-direction:column;align-items:flex-start}}
   </style>
 </head>
+
 <body>
-  <nav><div class="container nav"><div class="brand">Aura<span>Translate</span> AI</div><div class="links"><a href="index.html">Home</a><a href="benefits.html">Benefits</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></nav>
-  <header class="container">
+  <nav>
+    <div class="container nav">
+      <div class="brand">Aura<span>Translate</span> AI</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="index.html#why-aura">Why Aura</a>
+        <a href="benefits.html">Benefits</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="AuraTranslate-v1.2.zip" download class="download">Download Extension</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container reveal">
     <h1>Privacy Policy</h1>
-    <p class="lead">Effective date: March 2026. AuraTranslate AI is committed to transparent and responsible privacy practices.</p>
+    <p class="lead">Effective date: March 2026. This page now follows the same modern animated design system while keeping the policy content easy to read.</p>
   </header>
 
   <main class="container">
-    <section class="panel"><h2>1. Information We Process</h2><p>We process text inputs and outputs required to deliver translation features. We do not sell personal data. We only use operational data required for service quality, abuse prevention, and reliability.</p></section>
-    <section class="panel"><h2>2. Purpose of Processing</h2><ul><li>Provide Roman Urdu ↔ English translation functionality.</li><li>Improve language quality and contextual accuracy.</li><li>Maintain service security and detect misuse.</li></ul></section>
-    <section class="panel"><h2>3. Data Retention</h2><p>Data is retained only for the minimum period needed for legitimate operational purposes, legal requirements, and incident response. Retention windows are reviewed regularly.</p></section>
-    <section class="panel"><h2>4. Security Measures</h2><p>We use layered safeguards including secure transport, access controls, and monitoring practices designed to protect data against unauthorized access, disclosure, alteration, or destruction.</p></section>
-    <section class="panel"><h2>5. Third-Party Services</h2><p>Where trusted providers are used for infrastructure or analytics, they are bound by contractual controls and only permitted to process data on our behalf for specified purposes.</p></section>
-    <section class="panel"><h2>6. Your Rights</h2><p>You may request information about your data, ask for corrections, or request deletion where applicable under local law. Contact us using the official support channel listed on our website.</p></section>
-    <section class="panel"><h2>7. Policy Updates</h2><p>We may revise this policy periodically. Material changes will be reflected by updating the effective date and publishing the revised version on this page.</p></section>
+    <section class="panel reveal"><h2>1. Information We Process</h2><p>We process the text needed to provide translation output. We do not sell personal data and only use operational data for quality, reliability, and abuse prevention.</p></section>
+    <section class="panel reveal"><h2>2. Purpose of Processing</h2><ul><li>Deliver Roman Urdu ↔ English translation functionality.</li><li>Improve contextual quality and language performance.</li><li>Maintain platform security and detect misuse.</li></ul></section>
+    <section class="panel reveal"><h2>3. Data Retention</h2><p>Data is retained only as long as reasonably necessary for legitimate operational, compliance, and incident-response requirements.</p></section>
+    <section class="panel reveal"><h2>4. Security Measures</h2><p>Layered safeguards include secure transport, access controls, and system monitoring designed to prevent unauthorized access and misuse.</p></section>
+    <section class="panel reveal"><h2>5. Third-Party Services</h2><p>Trusted providers are contractually limited to specific purposes on our behalf and are selected with security expectations in mind.</p></section>
+    <section class="panel reveal"><h2>6. Your Rights</h2><p>You may request details, corrections, or deletion where applicable under relevant law through our official support channel.</p></section>
+    <section class="panel reveal"><h2>7. Policy Updates</h2><p>Policy updates may occur periodically. Material changes are reflected by updating the effective date and publishing revised text on this page.</p></section>
   </main>
 
-  <footer><div class="container">© 2026 AuraTranslate AI by Dr Web Jr. • Privacy-first language technology.</div></footer>
+  <footer><div class="container">© 2026 AuraTranslate AI by Dr Web Jr. • Privacy-first language technology with modern UI.</div></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
+
 </html>

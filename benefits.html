@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,55 +10,121 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#060910; --panel:#0f1727; --text:#e9eeff; --muted:#a4b2d4; --stroke:rgba(255,255,255,.12); --a:#8492ff; --b:#25dcff; }
-    *{box-sizing:border-box;margin:0;padding:0} body{font-family:Inter,sans-serif;background:linear-gradient(165deg,#050810,#0a1120 45%,#091525);color:var(--text);line-height:1.7}
+    :root { --bg:#04060f; --text:#e9eeff; --muted:#a5b3d6; --stroke:rgba(255,255,255,.13); --a:#8a89ff; --b:#1adfff; --card:rgba(255,255,255,.05); }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;color:var(--text);line-height:1.7;background:radial-gradient(circle at 15% 0,rgba(138,137,255,.2),transparent 28%),radial-gradient(circle at 85% 20%,rgba(26,223,255,.18),transparent 30%),var(--bg);overflow-x:hidden}
+    .orb{position:fixed;border-radius:50%;filter:blur(66px);pointer-events:none;z-index:-1;animation:float 14s ease-in-out infinite}
+    .orb.one{width:260px;height:260px;top:14%;left:-80px;background:rgba(122,125,255,.5)}
+    .orb.two{width:300px;height:300px;right:-100px;bottom:9%;background:rgba(31,230,255,.4);animation-delay:-5s}
+    @keyframes float{50%{transform:translateY(-20px) scale(1.06)}}
     .container{width:min(1100px,92%);margin:auto}
-    nav{position:sticky;top:0;background:rgba(6,9,16,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke)}
-    .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.brand{font-weight:800}.brand span{color:var(--b)}
-    .links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}.links a:hover{color:#fff}
-    header{padding:72px 0 44px;text-align:center}.eyebrow{font-size:.82rem;text-transform:uppercase;letter-spacing:.9px;color:#b8c5ff;font-weight:700}
-    h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.15;margin:10px 0 14px} .lead{max-width:760px;margin:auto;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:28px 0 70px}
-    .card{background:rgba(255,255,255,.04);border:1px solid var(--stroke);padding:20px;border-radius:16px}
-    .card h3{margin:8px 0 8px;font-size:1.06rem}.card p{color:var(--muted);font-size:.96rem}
-    .icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#05121d;font-weight:800}
-    .band{border:1px solid var(--stroke);background:rgba(132,146,255,.09);padding:24px;border-radius:18px;margin:4px 0 68px}
-    .band h2{margin-bottom:6px}.band p{color:var(--muted)}
-    .steps{display:grid;gap:12px;padding-bottom:72px}.step{background:var(--panel);border:1px solid var(--stroke);padding:16px 18px;border-radius:14px}
-    footer{border-top:1px solid var(--stroke);padding:26px 0 48px;color:#95a6ce;font-size:.92rem}
+    nav{position:sticky;top:0;z-index:90;background:rgba(4,6,15,.74);border-bottom:1px solid var(--stroke);backdrop-filter:blur(12px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+    .brand{font-weight:800}.brand span{color:var(--b)}
+    .links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+    .links a:hover{color:#fff}
+    .download{padding:7px 12px;border-radius:999px;border:1px solid rgba(26,223,255,.5);background:rgba(26,223,255,.1);color:#b8f8ff !important;font-size:.8rem !important}
+    header{text-align:center;padding:76px 0 40px}
+    .eyebrow{font-size:.8rem;letter-spacing:.9px;text-transform:uppercase;color:#bcd3ff;font-weight:700}
+    h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.15;margin:10px 0 14px;background:linear-gradient(120deg,#fff,#cad9ff,#96f3ff);-webkit-text-fill-color:transparent;-webkit-background-clip:text}
+    .lead{max-width:760px;margin:auto;color:var(--muted)}
+    .cta{margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .btn{text-decoration:none;font-weight:700;border-radius:12px;padding:11px 18px;transition:.25s transform}
+    .btn:hover{transform:translateY(-3px)}
+    .btn.primary{background:linear-gradient(140deg,var(--a),#4faeff);color:#fff}
+    .btn.secondary{border:1px solid var(--stroke);background:rgba(255,255,255,.04);color:var(--text)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:28px 0 56px}
+    .card{border:1px solid var(--stroke);background:var(--card);border-radius:16px;padding:20px;transition:.3s transform,.3s border-color;transform-style:preserve-3d}
+    .card:hover{border-color:rgba(26,223,255,.45)}
+    .icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--a),var(--b));display:grid;place-items:center;color:#04111f;font-weight:800;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:.96rem}
+    .band{border:1px solid var(--stroke);background:linear-gradient(130deg,rgba(138,137,255,.18),rgba(26,223,255,.08));padding:24px;border-radius:18px;margin:4px 0 28px}
+    .band p{color:#d9e4ff}
+    .steps{display:grid;gap:12px;padding-bottom:72px}
+    .step{border:1px solid var(--stroke);border-radius:14px;padding:16px 18px;background:rgba(10,14,28,.82)}
+    .step p{color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    footer{border-top:1px solid var(--stroke);padding:24px 0 44px;color:#96a8d1;font-size:.92rem}
+    @media (max-width:700px){.nav{flex-direction:column;align-items:flex-start}}
   </style>
 </head>
+
 <body>
-  <nav><div class="container nav"><div class="brand">Aura<span>Translate</span> AI</div><div class="links"><a href="index.html">Home</a><a href="benefits.html">Benefits</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></nav>
+  <div class="orb one"></div><div class="orb two"></div>
+  <nav>
+    <div class="container nav">
+      <div class="brand">Aura<span>Translate</span> AI</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="index.html#why-aura">Why Aura</a>
+        <a href="benefits.html">Benefits</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="AuraTranslate-v1.2.zip" download class="download">Download Extension</a>
+      </div>
+    </div>
+  </nav>
 
   <header class="container">
     <div class="eyebrow">High-impact translation outcomes</div>
-    <h1>Benefits that go beyond words</h1>
-    <p class="lead">AuraTranslate AI is built for people who need translations to perform in the real world — in business chats, content scripts, customer support, and digital marketing.</p>
+    <h1>Benefits page is now fully animated + modern</h1>
+    <p class="lead">From creators to agencies, everyone gets a lively 3D-inspired interface with motion-rich sections, premium gradients, and direct extension download actions.</p>
+    <div class="cta">
+      <a class="btn primary" href="AuraTranslate-v1.2.zip" download>Download extension</a>
+      <a class="btn secondary" href="index.html#why-aura">Why Aura on homepage</a>
+    </div>
   </header>
 
   <main class="container">
-    <section class="grid">
-      <article class="card"><div class="icon">01</div><h3>More replies, less confusion</h3><p>Messages become cleaner and easier to understand, improving response rates across clients and communities.</p></article>
-      <article class="card"><div class="icon">02</div><h3>Content that sounds local</h3><p>Captions and ad lines read like native language, not machine translations — ideal for audience trust.</p></article>
-      <article class="card"><div class="icon">03</div><h3>Professional tone control</h3><p>Switch between casual and formal without losing meaning. Perfect for freelancers and startup teams.</p></article>
-      <article class="card"><div class="icon">04</div><h3>Copywriting enhancement</h3><p>Output is sharpened for clarity, persuasion, and readability so your final text needs less editing.</p></article>
-      <article class="card"><div class="icon">05</div><h3>Speed with consistency</h3><p>Translate quickly while maintaining consistent terminology in long conversations or repeated workflows.</p></article>
-      <article class="card"><div class="icon">06</div><h3>Confidence for every user</h3><p>Students, creators, support agents, and founders can communicate globally without feeling language anxiety.</p></article>
+    <section class="grid reveal">
+      <article class="card tilt"><div class="icon">01</div><h3>More replies, less confusion</h3><p>Cleaner wording boosts response rates for clients, collaborators, and communities.</p></article>
+      <article class="card tilt"><div class="icon">02</div><h3>Content that sounds local</h3><p>Copy feels native and modern instead of robotic literal translation.</p></article>
+      <article class="card tilt"><div class="icon">03</div><h3>Professional tone control</h3><p>Instantly shift from casual to formal while keeping intent intact.</p></article>
+      <article class="card tilt"><div class="icon">04</div><h3>Copywriting enhancement</h3><p>Polished outputs need far less post-editing before publishing.</p></article>
+      <article class="card tilt"><div class="icon">05</div><h3>Speed with consistency</h3><p>Keep terminology stable in long threads and repeated workflows.</p></article>
+      <article class="card tilt"><div class="icon">06</div><h3>Confidence for every user</h3><p>Students, founders, and teams communicate globally with less language anxiety.</p></article>
     </section>
 
-    <section class="band">
+    <section class="band reveal">
       <h2>Who gets the biggest advantage?</h2>
-      <p>Social media creators, e-commerce sellers, SaaS support teams, agencies, educators, and remote workers who move between Roman Urdu and English throughout the day.</p>
+      <p>Social creators, e-commerce sellers, support teams, remote workers, and agencies that switch between Roman Urdu and English all day.</p>
     </section>
 
-    <section class="steps">
-      <article class="step"><h3>Creators & marketers</h3><p>Craft posts and hooks that retain local relatability while sounding premium and globally understandable.</p></article>
-      <article class="step"><h3>Freelancers & agencies</h3><p>Write proposals, updates, and briefs in polished English while preserving Pakistani context and intent.</p></article>
-      <article class="step"><h3>Customer support teams</h3><p>Respond with empathy and accuracy in both languages, improving satisfaction and reducing repeat tickets.</p></article>
+    <section class="steps reveal">
+      <article class="step"><h3>Creators & marketers</h3><p>Hooks and captions stay relatable locally and readable globally.</p></article>
+      <article class="step"><h3>Freelancers & agencies</h3><p>Proposals and updates sound polished while preserving context.</p></article>
+      <article class="step"><h3>Customer support teams</h3><p>Dual-language replies become empathetic, accurate, and fast.</p></article>
     </section>
   </main>
 
-  <footer><div class="container">© 2026 AuraTranslate AI by Dr Web Jr. • Better communication. Better conversion.</div></footer>
+  <footer><div class="container">© 2026 AuraTranslate AI by Dr Web Jr. • Animated benefits experience with live design effects.</div></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const rx = (0.5 - y) * 8;
+        const ry = (x - 0.5) * 10;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)');
+    });
+  </script>
 </body>
+
 </html>
