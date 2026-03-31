@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,34 +10,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#060910;--text:#e8edff;--muted:#a7b4d4;--card:rgba(255,255,255,.04);--stroke:rgba(255,255,255,.12);--accent:#77dfff}
-    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:radial-gradient(circle at 90% 0,#102541 0,transparent 30%),var(--bg);color:var(--text);line-height:1.75}
-    .container{width:min(980px,92%);margin:auto}nav{position:sticky;top:0;background:rgba(6,9,16,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--stroke)}
-    .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.brand{font-weight:800}.brand span{color:var(--accent)}
-    .links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
-    header{padding:64px 0 24px}h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px}.lead{color:var(--muted)}
-    .section{padding:20px 0}.card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:22px}.card h2{margin-bottom:8px;font-size:1.2rem}.card p,.card li{color:var(--muted)}ul{padding-left:18px}
+    :root{--bg:#05070f;--text:#e8edff;--muted:#a7b4d4;--card:rgba(255,255,255,.05);--stroke:rgba(255,255,255,.12);--accent:#7bdeff;--prime:#8a89ff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;background:radial-gradient(circle at 90% 0,rgba(16,37,65,.45),transparent 30%),radial-gradient(circle at 10% 0,rgba(138,137,255,.22),transparent 34%),var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden}
+    .container{width:min(980px,92%);margin:auto}
+    nav{position:sticky;top:0;background:rgba(5,7,15,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke);z-index:90}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}.brand{font-weight:800}.brand span{color:var(--accent)}
+    .links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
+    .links a:hover{color:#fff}.download{padding:7px 12px;border-radius:999px;border:1px solid rgba(123,222,255,.5);background:rgba(123,222,255,.1);color:#bff7ff !important;font-size:.8rem !important}
+    header{padding:64px 0 24px}h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px;background:linear-gradient(120deg,#fff,#cfdcff,#9af2ff);-webkit-text-fill-color:transparent;-webkit-background-clip:text}.lead{color:var(--muted)}
+    .section{padding:12px 0}.card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:22px;transition:.3s transform,.3s border-color}
+    .card:hover{transform:translateY(-2px);border-color:rgba(123,222,255,.4)}
+    .card h2{margin-bottom:8px;font-size:1.18rem}.card p,.card li{color:var(--muted)}ul{padding-left:18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}.btn{text-decoration:none;font-weight:700;border-radius:12px;padding:11px 18px}.btn.primary{background:linear-gradient(140deg,var(--prime),#57acff);color:#fff}.btn.secondary{border:1px solid var(--stroke);color:var(--text);background:rgba(255,255,255,.04)}
+    .reveal{opacity:0;transform:translateY(16px);transition:.7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
     footer{margin-top:20px;border-top:1px solid var(--stroke);padding:24px 0 46px;color:#98a7cc;font-size:.92rem}
+    @media (max-width:720px){.nav{flex-direction:column;align-items:flex-start}}
   </style>
 </head>
+
 <body>
-  <nav><div class="container nav"><div class="brand">Aura<span>Translate</span> AI</div><div class="links"><a href="index.html">Home</a><a href="benefits.html">Benefits</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></nav>
-  <header class="container">
+  <nav>
+    <div class="container nav">
+      <div class="brand">Aura<span>Translate</span> AI</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="index.html#why-aura">Why Aura</a>
+        <a href="benefits.html">Benefits</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="AuraTranslate-v1.2.zip" download class="download">Download Extension</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container reveal">
     <h1>Terms of Use</h1>
-    <p class="lead">Effective date: March 2026. By using AuraTranslate AI, you agree to the terms described below.</p>
+    <p class="lead">Effective date: March 2026. This page is upgraded with the same full animated modern design language used across the AuraTranslate site.</p>
+    <div class="cta">
+      <a class="btn primary" href="AuraTranslate-v1.2.zip" download>Download extension</a>
+      <a class="btn secondary" href="index.html#why-aura">Go to Why Aura</a>
+    </div>
   </header>
 
   <main class="container">
-    <section class="section"><article class="card"><h2>1. Service Scope</h2><p>AuraTranslate AI provides language translation and writing enhancement features between Roman Urdu and English. Features may evolve over time without prior notice.</p></article></section>
-    <section class="section"><article class="card"><h2>2. Acceptable Use</h2><ul><li>Do not use the service for illegal, harmful, or abusive content.</li><li>Do not attempt unauthorized access to systems or user data.</li><li>Do not misuse automated access in ways that impact service reliability.</li></ul></article></section>
-    <section class="section"><article class="card"><h2>3. Content Responsibility</h2><p>You are responsible for verifying outputs before critical legal, medical, financial, or safety decisions. AI-generated content may require human review.</p></article></section>
-    <section class="section"><article class="card"><h2>4. Intellectual Property</h2><p>All platform branding, interface assets, and proprietary technology remain the property of AuraTranslate AI and its licensors unless otherwise stated.</p></article></section>
-    <section class="section"><article class="card"><h2>5. Availability & Changes</h2><p>We aim for high uptime but do not guarantee uninterrupted service. We may modify, suspend, or discontinue portions of the service for maintenance or upgrades.</p></article></section>
-    <section class="section"><article class="card"><h2>6. Limitation of Liability</h2><p>To the maximum extent permitted by law, AuraTranslate AI is not liable for indirect, incidental, or consequential damages arising from use of the platform.</p></article></section>
-    <section class="section"><article class="card"><h2>7. Termination</h2><p>We may restrict or terminate access where misuse, legal violations, or security risks are identified.</p></article></section>
-    <section class="section"><article class="card"><h2>8. Contact</h2><p>For legal inquiries regarding these Terms, contact the official support channel published on our website.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>1. Service Scope</h2><p>AuraTranslate AI provides translation and writing enhancement features between Roman Urdu and English. Features may evolve over time.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>2. Acceptable Use</h2><ul><li>Do not use the service for illegal, harmful, or abusive activity.</li><li>Do not attempt unauthorized access to systems or data.</li><li>Do not misuse automated access in ways that impact reliability.</li></ul></article></section>
+    <section class="section reveal"><article class="card"><h2>3. Content Responsibility</h2><p>You remain responsible for verifying outputs for legal, medical, financial, or safety-critical contexts.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>4. Intellectual Property</h2><p>Branding, interface assets, and platform technology remain property of AuraTranslate AI and its licensors unless stated otherwise.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>5. Availability & Changes</h2><p>We aim for high availability but do not guarantee uninterrupted service and may modify or suspend portions for updates.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>6. Limitation of Liability</h2><p>To the extent permitted by law, AuraTranslate AI is not liable for indirect or consequential damages from platform use.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>7. Termination</h2><p>Access may be restricted or terminated when misuse, legal violations, or security risks are identified.</p></article></section>
+    <section class="section reveal"><article class="card"><h2>8. Contact</h2><p>For legal inquiries, use the official support channel published on the AuraTranslate website.</p></article></section>
   </main>
 
-  <footer><div class="container">© 2026 AuraTranslate AI by Dr Web Jr. • Terms for responsible use.</div></footer>
+  <footer><div class="container">© 2026 AuraTranslate AI by Dr Web Jr. • Terms for responsible use with animated UI experience.</div></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
+
 </html>
